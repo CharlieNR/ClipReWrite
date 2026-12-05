@@ -39,6 +39,21 @@ python -m pip install -e ".[dev]"
 
 **Dependencies:** `pyperclip` is installed automatically by pip as part of ClipRewrite's declared dependencies. You do not need to install it separately.
 
+## Direct clipboard access
+
+ClipRewrite also provides simple functions for reading and writing the current
+text clipboard:
+
+```python
+import cliprewrite
+
+current_text = cliprewrite.paste()
+cliprewrite.copy("Replacement text")
+```
+
+These functions use the same local desktop clipboard as the watcher. Clipboard
+access errors are raised as `cliprewrite.ClipboardError`.
+
 ## Quick start
 
 ```python
