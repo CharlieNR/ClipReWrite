@@ -1,10 +1,53 @@
-"""Clipboard monitoring and text rewriting."""
+"""Clipboard access, monitoring, and text rewriting."""
 
 from __future__ import annotations
 
 import threading
 from collections.abc import Mapping
 from typing import Callable, Optional
+
+
+class ClipboardError(RuntimeError):
+    """Raised when the system clipboard cannot be read or written."""
+
+
+def _get_clipboard():
+    """Load pyperclip only when clipboard access is requested."""
+    try:
+        import pyperclip
+    except ImportError as exc:
+        raise ClipboardError(
+            "Clipboard support requires pyperclip. Reinstall ClipRewrite."
+        ) from exc
+    return pyperclip
+
+
+def paste() -> str:
+    """Return the current text contents of the system clipboard.
+
+    Raises ClipboardError if the clipboard cannot be accessed.
+    """
+    clipboard = _get_clipboard()
+    try:
+        return clipboard.paste()
+    except clipboard.PyperclipException as exc:
+        raise ClipboardError(str(exc)) from exc
+
+
+def copy(text: str) -> None:
+    """Replace the current system clipboard contents with text.
+
+    Raises TypeError if text is not a string, or ClipboardError if the
+    clipboard cannot be accessed.
+    """
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+
+    clipboard = _get_clipboard()
+    try:
+        clipboard.copy(text)
+    except clipboard.PyperclipException as exc:
+        raise ClipboardError(str(exc)) from exc
 
 
 def rewrite_text(text: str, replacements: Mapping[str, str], *, ignore_case: bool = False) -> str:
@@ -71,8 +114,7 @@ class ClipboardWatcher:
     def _clipboard(self):
         if self._backend is not None:
             return self._backend
-        import pyperclip
-        return pyperclip
+        return _get_clipboard()
 
     def run(self):
         """Run monitoring in the current thread until stop() is called."""
