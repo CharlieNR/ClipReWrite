@@ -13,5 +13,8 @@ authors = [{ name = "Charlie Needler" }]
 dependencies = ["pyperclip>=1.8.2"]
 keywords = ["clipboard", "text", "replace", "watcher"]
 
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
 [tool.setuptools]
 packages = ["cliprewrite"]
