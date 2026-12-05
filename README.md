@@ -19,17 +19,25 @@ For example, copy `Hello there` and ClipRewrite can change the clipboard content
 
 ## Installation
 
-From the repository root:
+Install the latest version directly from GitHub:
+
+```bash
+python -m pip install --upgrade git+https://github.com/CharlieNR/ClipReWrite.git
+```
+
+To install from a locally downloaded or cloned copy of the repository, run this from its root directory:
 
 ```bash
 python -m pip install .
 ```
 
-For development:
+For development (editable install with the test dependency):
 
 ```bash
 python -m pip install -e ".[dev]"
 ```
+
+**Dependencies:** `pyperclip` is installed automatically by pip as part of ClipRewrite's declared dependencies. You do not need to install it separately.
 
 ## Quick start
 
