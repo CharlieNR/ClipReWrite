@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cliprewrite"
+version = "0.1.0"
+description = "Watch your local clipboard and rewrite matching text."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Charlie Needler" }]
+dependencies = ["pyperclip>=1.8.2"]
+keywords = ["clipboard", "text", "replace", "watcher"]
+
+[tool.setuptools]
+packages = ["cliprewrite"]
